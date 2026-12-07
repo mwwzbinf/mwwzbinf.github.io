@@ -1,47 +1,82 @@
 <!DOCTYPE html>
-<html>
+<html lang="zh-CN">
 <head>
-    <meta charset="utf-8">
-    <title>{{ page.title }}</title>
-    <link rel="stylesheet" href="/assets/css/style.css">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+{% assign seo_desc = page.description | default: page.excerpt | strip_html | strip_newlines | truncate: 160 %}
+<title>{% if page.title %}{{ page.title }} - {% endif %}{{ site.title }}</title>
+<meta name="description" content="{{ seo_desc | default: '工业视觉算法与工程笔记。' }}">
+<meta name="author" content="{{ page.author | default: 'MWWZTech' }}">
+<meta name="robots" content="index,follow">
+<meta name="theme-color" content="#0b5cad">
+<link rel="canonical" href="https://www.mwwztech.xyz{{ page.url | relative_url }}">
+<link rel="alternate" type="application/rss+xml" title="MWWZTech 技术博客" href="/feed.xml">
+
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="MWWZTech">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:title" content="{% if page.title %}{{ page.title }} - {% endif %}{{ site.title }}">
+<meta property="og:description" content="{{ seo_desc | default: '工业视觉算法与工程笔记。' }}">
+<meta property="og:url" content="https://www.mwwztech.xyz{{ page.url | relative_url }}">
+<meta property="og:image" content="https://www.mwwztech.xyz/images/a.png">
+<meta name="twitter:card" content="summary_large_image">
+
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230b5cad'/%3E%3Ctext x='32' y='43' font-family='Arial,Helvetica,sans-serif' font-size='34' font-weight='700' fill='white' text-anchor='middle'%3EM%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="/assets/site.css">
+<link rel="stylesheet" href="/assets/blog.css">
+<link rel="stylesheet" href="/assets/rouge.css">
+
+<script>
+window.MathJax = {
+  tex: { inlineMath: [['$','$']], displayMath: [['$$','$$']] },
+  svg: { fontCache: 'global' }
+};
+</script>
+<script async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
 </head>
 <body>
-    <!-- 页眉 -->
-    {% include header.html %}
+<a class="skip" href="#main">跳到主要内容</a>
 
-    <!-- 内容区域（post.html 的内容会插入到这里） -->
-    {{ content }}
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="/" aria-label="MWWZTech 技术博客">MWWZ<span>TECH</span></a>
+    <nav class="nav" aria-label="主导航">
+      <a href="/">首页</a>
+      <a href="/all-posts.html">全部文章</a>
+      <a href="https://www.mwwztech.com/">主站</a>
+      <a href="mailto:mwwz@qq.com">联系</a>
+    </nav>
+  </div>
+</header>
 
-    <!-- 页脚（可选） -->
-    <footer>...</footer>
+{{ content }}
+
+<footer class="site-footer">
+  <div class="wrap footer-grid">
+    <div>
+      <a class="brand brand-light" href="/">MWWZ<span>TECH</span></a>
+      <p>工业视觉算法与工程笔记。</p>
+    </div>
+    <div>
+      <h4>浏览</h4>
+      <a href="/">首页</a>
+      <a href="/all-posts.html">全部文章</a>
+      <a href="/feed.xml">RSS 订阅</a>
+    </div>
+    <div>
+      <h4>主站</h4>
+      <a href="https://www.mwwztech.com/">mwwztech.com</a>
+      <a href="https://msg.mwwztech.xyz">留言板</a>
+    </div>
+    <div>
+      <h4>联系</h4>
+      <a href="mailto:mwwz@qq.com">mwwz@qq.com</a>
+      <a href="/images/woa.jpg">微信公众号</a>
+    </div>
+  </div>
+  <div class="wrap footer-bottom">
+    <p>© 2026 MWWZTech. All rights reserved.</p>
+  </div>
+</footer>
 </body>
 </html>
-
-<script type="text/x-mathjax-config">
-  MathJax.Hub.Config({
-      TeX: {
-        equationNumbers: {
-          autoNumber: "AMS"
-        }
-      },
-      extensions: ["tex2jax.js"],
-      jax: ["input/TeX", "output/HTML-CSS"],
-      tex2jax: {
-      inlineMath: [ ['$','$'], ["\\(","\\)"] ],
-      displayMath: [ ['$$','$$'], ["\\[","\\]"] ],
-      processEscapes: true,
-      "HTML-CSS": { fonts: ["TeX"] }
-    }
-  });
-  MathJax.Hub.Register.MessageHook("Math Processing Error",function (message) {
-        alert("Math Processing Error: "+message[1]);
-      });
-  MathJax.Hub.Register.MessageHook("TeX Jax - parse error",function (message) {
-        alert("Math Processing Error: "+message[1]);
-      });
-</script>
-<script
-  type="text/javascript"
-  async
-  src="https://cdn.mathjax.org/mathjax/latest/MathJax.js?config=TeX-MML-AM_CHTML"
-></script>

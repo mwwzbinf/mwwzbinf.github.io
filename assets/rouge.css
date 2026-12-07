@@ -1,0 +1,27 @@
+/* Rouge 代码高亮：配合 /assets/blog.css 的深色代码块 */
+.highlight .c,
+.highlight .cm,
+.highlight .c1,
+.highlight .cs { color: #94a3b8; font-style: italic; }
+.highlight .k,
+.highlight .kd,
+.highlight .kn,
+.highlight .kc { color: #c084fc; }
+.highlight .s,
+.highlight .s1,
+.highlight .s2,
+.highlight .sb,
+.highlight .sc { color: #86efac; }
+.highlight .mi,
+.highlight .mf,
+.highlight .m,
+.highlight .mh { color: #fbbf24; }
+.highlight .o,
+.highlight .ow { color: #f472b6; }
+.highlight .nb,
+.highlight .bp { color: #7dd3fc; }
+.highlight .nf,
+.highlight .fm { color: #93c5fd; }
+.highlight .nc,
+.highlight .nn { color: #fcd34d; }
+.highlight .err { color: #fca5a5; }
