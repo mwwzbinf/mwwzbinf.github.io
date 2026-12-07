@@ -250,10 +250,10 @@ body.home-compact .hero h1{font-size:clamp(1.35rem,2.2vw,1.75rem);margin-bottom:
 body.home-compact .hero .lead{font-size:.88rem;max-width:90ch;margin-bottom:0}
 body.home-compact .hero-actions{margin-top:8px;gap:8px}
 body.home-compact .hero-actions .btn{padding:7px 12px;font-size:.84rem}
-body.home-compact main#main{display:grid;grid-template-columns:1.02fr .98fr;gap:14px;max-width:1120px;margin:0 auto;padding:0 20px 12px;align-items:start}
+body.home-compact main#main{display:grid;grid-template-columns:1.2fr .8fr;gap:14px;max-width:1120px;margin:0 auto;padding:0 20px 12px;align-items:start}
 body.home-compact main > .hero{grid-column:1/-1}
 body.home-compact #project,body.home-compact #posts{margin:0;padding:0;min-width:0}
-body.home-compact #project .wrap,body.home-compact #posts .wrap{max-width:none;padding:0}
+body.home-compact #project .wrap,body.home-compact #posts .wrap{max-width:none;padding:0;margin:0;width:100%}
 body.home-compact #project .section-head,body.home-compact #posts .section-head{margin-bottom:8px}
 body.home-compact #project .section-head .lead,body.home-compact #posts .section-head .lead{display:none}
 body.home-compact .section-head h2{font-size:1.1rem;margin:0}
@@ -279,9 +279,39 @@ body.home-compact .footer-grid a,body.home-compact .footer-grid .link-btn{displa
 body.home-compact .brand-light{font-size:1rem}
 body.home-compact .footer-bottom{margin-top:6px;padding-top:6px;font-size:.72rem}
 body.home-compact #about,body.home-compact #contact{scroll-margin-top:80px}
+/* 桌面端：主区域撑满剩余高度，轮播和文章列表随视口变高 */
+body.home-compact{display:flex;flex-direction:column;min-height:100vh}
+body.home-compact main#main{flex:1 1 auto;grid-template-rows:auto 1fr;align-items:stretch;min-height:0}
+body.home-compact #project,body.home-compact #posts{display:flex;flex-direction:column;height:100%;min-height:0}
+body.home-compact #project .wrap,body.home-compact #posts .wrap{display:flex;flex-direction:column;height:100%;min-height:0}
+body.home-compact .project-card{flex:1;display:flex;flex-direction:column;height:100%;min-height:0}
+body.home-compact .carousel-container{flex:1;display:flex;flex-direction:column;justify-content:center;min-height:0}
+body.home-compact .carousel-slide{flex:1;min-height:0;max-height:430px;aspect-ratio:auto}
+body.home-compact .feature-list{display:grid;gap:6px;font-size:.85rem;margin:8px 0 10px}
+body.home-compact .project-copy{flex:none}
+body.home-compact #posts .content-grid{flex:1;display:flex;flex-direction:column;min-height:0}
+body.home-compact .posts-main{flex:1;display:flex;flex-direction:column;min-height:0}
+body.home-compact .post-list{flex:1;display:flex;flex-direction:column}
+body.home-compact .post-item{flex:1;display:flex;min-height:0}
+body.home-compact .post-link{flex:1}
 @media (max-width:900px){
-  body.home-compact main#main{grid-template-columns:1fr}
-  body.home-compact .carousel-slide{max-height:none}
+  body.home-compact main#main{grid-template-columns:1fr;flex:none;grid-template-rows:auto}
+  body.home-compact #project,body.home-compact #posts{height:auto;display:block}
+  body.home-compact #project .wrap,body.home-compact #posts .wrap{height:auto;display:block}
+  body.home-compact .project-card{height:auto;display:grid}
+  body.home-compact .carousel-slide{flex:none;min-height:0;max-height:none;aspect-ratio:16/9}
+  body.home-compact .feature-list{display:none}
+  body.home-compact .post-list{display:block}
+  body.home-compact .post-item{display:block}
+  body.home-compact .post-link{display:grid}
+}
+@media (max-height:820px){
+  body.home-compact .feature-list{display:none}
+  body.home-compact .carousel-slide{max-height:300px}
+  body.home-compact .post-link{padding:5px 10px;gap:6px}
+  body.home-compact .post-name{font-size:.82rem;line-height:1.35}
+  body.home-compact .post-date{font-size:.68rem}
+  body.home-compact .post-arrow{font-size:.8rem}
 }
 @media (max-width:640px){
   body.home-compact .post-link{grid-template-columns:1fr auto;gap:2px 10px}
