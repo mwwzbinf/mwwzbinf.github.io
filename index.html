@@ -241,8 +241,55 @@ dialog p{margin:0;color:var(--muted);font-size:.9rem}
 .contact-rail-pop-text a{color:#fff;font-size:12px;text-decoration:underline;white-space:nowrap}
 .contact-rail-pop-text a:hover{color:#dbeafe}
 </style>
+<style>
+/* ===== 一屏紧凑版：轮播 + 文章列表并排 ===== */
+body.home-compact .hero{padding:12px 0 6px}
+body.home-compact .hero-grid{grid-template-columns:1fr;gap:0}
+body.home-compact .terminal{display:none}
+body.home-compact .hero h1{font-size:clamp(1.35rem,2.2vw,1.75rem);margin-bottom:6px}
+body.home-compact .hero .lead{font-size:.88rem;max-width:90ch;margin-bottom:0}
+body.home-compact .hero-actions{margin-top:8px;gap:8px}
+body.home-compact .hero-actions .btn{padding:7px 12px;font-size:.84rem}
+body.home-compact main#main{display:grid;grid-template-columns:1.02fr .98fr;gap:14px;max-width:1120px;margin:0 auto;padding:0 20px 12px;align-items:start}
+body.home-compact main > .hero{grid-column:1/-1}
+body.home-compact #project,body.home-compact #posts{margin:0;padding:0;min-width:0}
+body.home-compact #project .wrap,body.home-compact #posts .wrap{max-width:none;padding:0}
+body.home-compact #project .section-head,body.home-compact #posts .section-head{margin-bottom:8px}
+body.home-compact #project .section-head .lead,body.home-compact #posts .section-head .lead{display:none}
+body.home-compact .section-head h2{font-size:1.1rem;margin:0}
+body.home-compact .eyebrow{font-size:.68rem;margin-bottom:3px}
+body.home-compact .project-card{grid-template-columns:1fr;padding:8px;gap:4px}
+body.home-compact .carousel-slide{aspect-ratio:16/9;max-height:240px}
+body.home-compact .project-copy{margin-top:2px;justify-content:flex-start}
+body.home-compact .feature-list{display:none}
+body.home-compact .project-actions{gap:8px}
+body.home-compact .project-actions .btn{padding:6px 10px;font-size:.8rem}
+body.home-compact #posts .content-grid{grid-template-columns:1fr;gap:0}
+body.home-compact .sidebar{display:none}
+body.home-compact .post-list{box-shadow:none}
+body.home-compact .post-link{grid-template-columns:86px minmax(0,1fr) auto;gap:10px;padding:9px 12px}
+body.home-compact .post-date{font-size:.72rem}
+body.home-compact .post-name{font-size:.9rem}
+body.home-compact .more-link{margin-top:8px;font-size:.85rem}
+body.home-compact .site-footer{margin-top:12px;padding:10px 0}
+body.home-compact .footer-grid{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+body.home-compact .footer-grid > div{min-width:0}
+body.home-compact .footer-grid h4,body.home-compact .footer-grid p{display:none}
+body.home-compact .footer-grid a,body.home-compact .footer-grid .link-btn{display:inline;margin:0 10px 0 0;font-size:.78rem}
+body.home-compact .brand-light{font-size:1rem}
+body.home-compact .footer-bottom{margin-top:6px;padding-top:6px;font-size:.72rem}
+body.home-compact #about,body.home-compact #contact{scroll-margin-top:80px}
+@media (max-width:900px){
+  body.home-compact main#main{grid-template-columns:1fr}
+  body.home-compact .carousel-slide{max-height:none}
+}
+@media (max-width:640px){
+  body.home-compact .post-link{grid-template-columns:1fr auto;gap:2px 10px}
+  body.home-compact .post-date{grid-column:1/-1}
+}
+</style>
 </head>
-<body>
+<body class="home-compact">
 <a class="skip" href="#main">跳到主要内容 / Skip to main content</a>
 
 <header class="site-header">
@@ -359,7 +406,7 @@ C  C++  C#  Python<span class="cursor">▌</span></code></pre>
       </div>
 
       <aside class="sidebar">
-        <section class="side-card" id="about">
+        <section class="side-card">
           <h3 data-i18n="aboutTitle">关于</h3>
           <p data-i18n="aboutText">MWWZTech 专注于工业机器视觉算法研发，这里记录实现细节与工程实践。</p>
         </section>
@@ -372,7 +419,7 @@ C  C++  C#  Python<span class="cursor">▌</span></code></pre>
             <span>C / C++ / C# / Python</span>
           </div>
         </section>
-        <section class="side-card" id="contact">
+        <section class="side-card">
           <h3 data-i18n="linksTitle">链接</h3>
           <ul class="side-links">
             <li><a href="https://www.mwwztech.com/" target="_blank" rel="noopener" data-i18n="linkSite">主站</a></li>
@@ -388,7 +435,7 @@ C  C++  C#  Python<span class="cursor">▌</span></code></pre>
 
 <footer class="site-footer">
   <div class="wrap footer-grid">
-    <div>
+    <div id="about">
       <a class="brand brand-light" href="#top">MWWZ<span>TECH</span></a>
       <p data-i18n="footerNote">工业视觉算法与工程笔记。</p>
     </div>
@@ -398,7 +445,7 @@ C  C++  C#  Python<span class="cursor">▌</span></code></pre>
       <a href="https://msg.mwwztech.xyz" target="_blank" rel="noopener" data-i18n="linkGuestbook">留言板</a>
       <a href="/feed.xml" data-i18n="linkRss">RSS 订阅</a>
     </div>
-    <div>
+    <div id="contact">
       <h4 data-i18n="footerContactTitle">联系</h4>
       <a href="mailto:mwwz@qq.com" data-i18n="footerContact">联系我</a>
       <a href="images/woa.jpg" target="_blank" rel="noopener" class="link-btn" data-open-wechat><span data-i18n="footerWechat">微信公众号</span></a>
@@ -606,20 +653,45 @@ C  C++  C#  Python<span class="cursor">▌</span></code></pre>
   var dots = document.querySelectorAll('.dot');
   function showSlides(n) {
     if (!slides.length) return;
-    if (n >= slides.length) slideIndex = 0;
-    if (n < 0) slideIndex = slides.length - 1;
+    slideIndex = (n + slides.length) % slides.length;
     slides.forEach(function (img) { img.style.display = 'none'; });
     dots.forEach(function (dot) { dot.classList.remove('active'); });
     slides[slideIndex].style.display = 'block';
     if (dots[slideIndex]) dots[slideIndex].classList.add('active');
   }
 
+  var autoTimer = null;
+
+  function stopAuto() {
+    if (autoTimer) { clearInterval(autoTimer); autoTimer = null; }
+  }
+
+  function startAuto() {
+    if (autoTimer || slides.length < 2) return;
+    if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    autoTimer = setInterval(function () { showSlides(slideIndex + 1); }, 3500);
+  }
+
+  function restartAuto() { stopAuto(); startAuto(); }
+
   window.currentSlide = function (n) {
-    slideIndex = n;
-    showSlides(slideIndex);
+    showSlides(n);
+    restartAuto();
   };
 
   showSlides(0);
+  startAuto();
+
+  var carouselEl = document.querySelector('.carousel-slide');
+  if (carouselEl) {
+    carouselEl.addEventListener('mouseenter', stopAuto);
+    carouselEl.addEventListener('mouseleave', startAuto);
+    carouselEl.addEventListener('focusin', stopAuto);
+    carouselEl.addEventListener('focusout', startAuto);
+  }
+  document.addEventListener('visibilitychange', function () {
+    if (document.hidden) stopAuto(); else startAuto();
+  });
 
   ['images/b.png', 'images/e.png'].forEach(function (src) {
     var preload = new Image();
